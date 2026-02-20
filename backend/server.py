@@ -542,6 +542,9 @@ async def get_predictions():
 @api_router.post("/predictions/generate")
 async def generate_prediction():
     """Generate AI-powered dengue prediction"""
+    import asyncio
+    import json
+    import re
     from emergentintegrations.llm.chat import LlmChat, UserMessage
     
     # Get recent case data
@@ -552,67 +555,39 @@ async def generate_prediction():
     
     # Calculate statistics
     total_recent = sum(c.get("cases", 0) for c in recent_cases)
+    num_affected = len(set(c.get('barangay', '') for c in recent_cases))
     avg_humidity = sum(w["humidity"] for w in weather) / len(weather)
     avg_rainfall = sum(w["rainfall"] for w in weather) / len(weather)
     
-    # Build context for AI
-    context = f"""
-    Recent Dengue Data for Quezon City:
-    - Total cases in recent records: {total_recent}
-    - Number of affected areas: {len(set(c.get('barangay', '') for c in recent_cases))}
-    
-    7-Day Weather Forecast:
-    - Average Humidity: {avg_humidity:.1f}%
-    - Average Rainfall: {avg_rainfall:.1f}mm
-    - Weather conditions: {', '.join(set(w['description'] for w in weather))}
-    
-    Known dengue risk factors:
-    - High humidity (>80%) increases mosquito breeding
-    - Rainfall creates stagnant water (breeding grounds)
-    - Temperature 25-35°C is optimal for Aedes mosquitoes
-    """
-    
-    try:
+    async def call_ai_prediction():
         api_key = os.environ.get('EMERGENT_LLM_KEY')
         if not api_key:
             raise ValueError("EMERGENT_LLM_KEY not configured")
         
         chat = LlmChat(
             api_key=api_key,
-            session_id=f"dengue_pred_{uuid.uuid4().hex[:8]}",
-            system_message="You are a public health AI assistant specializing in dengue fever prediction and prevention for Quezon City, Philippines. Provide evidence-based risk assessments and actionable recommendations."
-        ).with_model("openai", "gpt-5.2")
+            session_id=f"dengue_{uuid.uuid4().hex[:8]}",
+            system_message="You are a dengue prediction AI. Respond ONLY with valid JSON, no markdown."
+        ).with_model("openai", "gpt-4.1-mini")
         
-        user_msg = UserMessage(
-            text=f"""Based on this data, provide a dengue outbreak risk assessment:
+        prompt = f"""Dengue risk for Quezon City:
+Cases: {total_recent}, Areas: {num_affected}, Humidity: {avg_humidity:.0f}%, Rainfall: {avg_rainfall:.1f}mm
 
-{context}
-
-Respond in this exact JSON format:
-{{
-    "risk_level": "low|moderate|high|critical",
-    "confidence": 0.0-1.0,
-    "predicted_cases_7day": number,
-    "key_factors": ["factor1", "factor2", "factor3"],
-    "analysis": "2-3 sentence analysis",
-    "recommendations": ["recommendation1", "recommendation2", "recommendation3"]
-}}"""
-        )
+Return JSON only:
+{{"risk_level":"low|moderate|high|critical","confidence":0.7,"predicted_cases_7day":50,"key_factors":["factor1","factor2"],"analysis":"Brief analysis","recommendations":["rec1","rec2"]}}"""
         
-        response = await chat.send_message(user_msg)
+        response = await chat.send_message(UserMessage(text=prompt))
         
-        # Parse JSON from response
-        import json
-        import re
-        
-        # Extract JSON from response
+        # Extract JSON
         json_match = re.search(r'\{[\s\S]*\}', response)
         if json_match:
-            prediction_data = json.loads(json_match.group())
-        else:
-            raise ValueError("Could not parse AI response")
+            return json.loads(json_match.group())
+        raise ValueError("Could not parse AI response")
+    
+    try:
+        # Add timeout to prevent CloudFlare 520 errors
+        prediction_data = await asyncio.wait_for(call_ai_prediction(), timeout=45.0)
         
-        # Store prediction
         prediction = {
             "id": str(uuid.uuid4()),
             "date": datetime.now(timezone.utc).isoformat(),
@@ -626,9 +601,10 @@ Respond in this exact JSON format:
         }
         
         await db.predictions.insert_one(prediction)
-        
         return prediction
         
+    except asyncio.TimeoutError:
+        logger.warning("AI prediction timeout, using fallback")
     except Exception as e:
         logger.error(f"AI prediction error: {e}")
         
