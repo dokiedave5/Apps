@@ -1,0 +1,173 @@
+{
+  "identity": {
+    "name": "DengueWatch QC",
+    "persona": "E1: The Anti-AI Designer",
+    "tone": "Authoritative, Urgent, Protective, Technological",
+    "theme_mode": "dark",
+    "description": "A comprehensive Dengue Forecast System for Quezon City featuring real-time tracking, AI-based weather prediction, and barangay-level analytics."
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Manrope, sans-serif",
+      "body": "Outfit, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-5xl md:text-6xl font-bold tracking-tight",
+      "h2": "text-3xl md:text-4xl font-semibold tracking-tight",
+      "h3": "text-2xl font-semibold",
+      "body_lg": "text-lg leading-relaxed",
+      "body_base": "text-base leading-relaxed text-muted-foreground"
+    },
+    "imports": [
+      "@fontsource/manrope/400.css",
+      "@fontsource/manrope/700.css",
+      "@fontsource/outfit/400.css",
+      "@fontsource/outfit/500.css",
+      "@fontsource/outfit/700.css"
+    ]
+  },
+  "colors": {
+    "palette": {
+      "primary": "#38bdf8",
+      "primary_foreground": "#0f172a",
+      "secondary": "#1e293b",
+      "secondary_foreground": "#f8fafc",
+      "accent": "#0ea5e9",
+      "accent_foreground": "#ffffff",
+      "background": "#020617",
+      "foreground": "#f8fafc",
+      "card": "#0f172a",
+      "card_foreground": "#e2e8f0",
+      "border": "#1e293b",
+      "destructive": "#ef4444",
+      "destructive_foreground": "#ffffff",
+      "success": "#10b981",
+      "warning": "#f59e0b",
+      "info": "#06b6d4"
+    },
+    "chart_colors": {
+      "cases": "#ef4444",
+      "recoveries": "#10b981",
+      "deaths": "#64748b",
+      "prediction": "#38bdf8"
+    },
+    "gradients": {
+      "hero": "bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950",
+      "alert": "bg-gradient-to-r from-red-900/50 to-red-900/10 border-l-4 border-red-500",
+      "card_hover": "hover:bg-slate-800/50 transition-colors duration-300"
+    }
+  },
+  "layout_strategy": {
+    "global": {
+      "spacing_scale": "Use 2x standard tailwind spacing (e.g., p-8 instead of p-4)",
+      "container_padding": "px-4 md:px-8 lg:px-12",
+      "border_radius": "rounded-xl",
+      "glassmorphism": "bg-slate-950/70 backdrop-blur-md border border-white/5"
+    },
+    "dashboard": {
+      "grid": "grid grid-cols-1 md:grid-cols-12 gap-6",
+      "sidebar": "fixed left-0 top-0 h-full w-64 bg-slate-950 border-r border-slate-800 z-50 hidden lg:block",
+      "main_content": "lg:pl-64 min-h-screen bg-slate-950"
+    },
+    "public_pages": {
+      "hero_section": "relative h-[80vh] flex items-center justify-center overflow-hidden",
+      "grid_bento": "grid grid-cols-1 md:grid-cols-3 gap-8 p-8"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold px-6 py-3 rounded-lg shadow-[0_0_20px_rgba(14,165,233,0.3)] hover:shadow-[0_0_30px_rgba(14,165,233,0.5)] transition-all",
+      "secondary": "bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 px-6 py-3 rounded-lg transition-all",
+      "ghost": "hover:bg-slate-800/50 text-slate-300 hover:text-white px-4 py-2 rounded-lg transition-all"
+    },
+    "cards": {
+      "base": "bg-slate-900/50 border border-slate-800 rounded-xl p-6 hover:border-slate-700 transition-all",
+      "metric": "flex flex-col gap-2 p-6 bg-slate-900/80 border border-slate-800 rounded-xl relative overflow-hidden group hover:border-sky-500/30 transition-all",
+      "map_container": "h-[600px] w-full rounded-xl overflow-hidden border border-slate-800 shadow-2xl"
+    },
+    "charts": {
+      "wrapper": "w-full h-[300px] mt-4",
+      "tooltip": "bg-slate-950 border border-slate-800 text-slate-200 p-2 rounded shadow-xl"
+    },
+    "inputs": {
+      "base": "bg-slate-950 border border-slate-800 text-slate-200 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 rounded-lg h-11"
+    }
+  },
+  "images": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1744383504001-5820e56e685d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MjJ8MHwxfHNlYXJjaHwxfHxRdWV6b24lMjBDaXR5JTIwTWVtb3JpYWwlMjBDaXJjbGUlMjBuaWdodHxlbnwwfHx8fDE3NzE1NTg3ODd8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Quezon City Memorial Circle at Night",
+      "usage": "Hero section background with overlay"
+    },
+    "weather_context": {
+      "url": "https://images.unsplash.com/photo-1767775938756-574384a2a16a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzV8MHwxfHNlYXJjaHwyfHxyYWlueSUyMHdlYXRoZXIlMjBzdG9ybSUyMGNsb3VkcyUyMGRhcmt8ZW58MHx8fHwxNzcxNTU4Nzg5fDA&ixlib=rb-4.1.0&q=85",
+      "alt": "Dark Storm Clouds",
+      "usage": "Weather forecast section background or card"
+    },
+    "research_lab": {
+      "url": "https://images.pexels.com/photos/8539431/pexels-photo-8539431.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "alt": "Scientists in Lab",
+      "usage": "About section or Methodology page"
+    },
+    "mosquito_illustration": {
+      "url": "https://images.unsplash.com/photo-1694903631966-f0e5d06cd703?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzR8MHwxfHNlYXJjaHwzfHxtZWRpY2FsJTIwbGFiJTIwbWljcm9zY29wZSUyMHJlc2VhcmNoJTIwZGFya3xlbnwwfHx8fDE3NzE1NTg3ODh8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Microscope focus",
+      "usage": "Abstract tech background for AI prediction section"
+    }
+  },
+  "assets": {
+    "icons": "Use 'lucide-react' for all UI icons. Use 'phosphor-icons' if specific weather icons are missing.",
+    "logo_text": "DengueWatch<span class='text-sky-500'>QC</span>"
+  },
+  "motion": {
+    "page_transition": "initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}",
+    "hover_effect": "whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}",
+    "stagger_children": "variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { staggerChildren: 0.1 } } }}"
+  },
+  "instructions_to_main_agent": {
+    "setup": [
+      "Install required packages: npm install leaflet react-leaflet @fontsource/manrope @fontsource/outfit framer-motion clsx tailwind-merge",
+      "Ensure 'recharts' is installed for charts.",
+      "Configure 'tailwind.config.js' to use the colors defined in this JSON.",
+      "Set up 'react-router-dom' with layouts for Public (Navbar+Footer) and Admin (Sidebar+Header)."
+    ],
+    "map_implementation": [
+      "Use 'react-leaflet' for the map.",
+      "Use CartoDB Dark Matter tiles for the dark theme: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png'.",
+      "Implement a heatmap layer or cluster markers for dengue cases.",
+      "Ensure the map container has a fixed height and z-index context."
+    ],
+    "auth": [
+      "Create a Login page with Google Auth button (simulated or real).",
+      "Protect Admin routes with a RequireAuth wrapper."
+    ],
+    "dashboard_widgets": [
+      "Create 'StatCard' component for key metrics (Total Cases, Active Cases, Deaths, Recoveries).",
+      "Create 'TrendChart' using Recharts AreaChart.",
+      "Create 'WeatherWidget' showing current QC weather (mocked or API).",
+      "Create 'PredictionCard' displaying AI forecast confidence."
+    ],
+    "public_view": [
+      "Landing Page: Hero section with Quezon Memorial Circle background, Overlay statistics, 'Check Your Barangay' CTA.",
+      "Map Page: Full-screen interactive map with filters.",
+      "Forecast Page: 7-day dengue risk forecast based on weather."
+    ],
+    "universal_rules": [
+      "ALL text must have sufficient contrast. Use 'text-slate-200' on dark backgrounds, not 'text-gray-500'.",
+      "Do NOT use gradients for text unless it's a very large heading.",
+      "Ensure mobile responsiveness. Stack grids on mobile.",
+      "Use 'data-testid' on all interactive elements."
+    ]
+  },
+  "universal_guidelines": [
+      "You tend to converge toward generic outputs. Avoid this.",
+      "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+      "Create depth through layered design elements with z-index hierarchy.",
+      "Use glass-morphism effects with backdrop filters (12-24px blur).",
+      "Every interaction needs micro-animations - hover states, transitions.",
+      "Use 2-3x more spacing than feels comfortable.",
+      "Subtle grain textures, noise overlays, custom cursors, selection states.",
+      "Main agent relies on these image URLs. Missing categories = main agent will use placeholder text which is FORBIDDEN."
+  ]
+}
