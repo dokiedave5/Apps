@@ -607,32 +607,33 @@ Return JSON only:
         logger.warning("AI prediction timeout, using fallback")
     except Exception as e:
         logger.error(f"AI prediction error: {e}")
-        
-        # Fallback prediction based on data
-        risk = "high" if avg_humidity > 85 and avg_rainfall > 10 else "moderate" if avg_humidity > 75 else "low"
-        
-        prediction = {
-            "id": str(uuid.uuid4()),
-            "date": datetime.now(timezone.utc).isoformat(),
-            "risk_level": risk,
-            "confidence": 0.65,
-            "predicted_cases": int(total_recent * 1.1) if total_recent > 0 else 25,
-            "factors": [
-                f"Humidity at {avg_humidity:.0f}%",
-                f"Rainfall avg {avg_rainfall:.1f}mm",
-                "Tropical climate conditions"
-            ],
-            "ai_analysis": f"Based on weather patterns showing {avg_humidity:.0f}% humidity and {avg_rainfall:.1f}mm rainfall, dengue transmission risk is {risk}.",
-            "recommendations": [
-                "Remove stagnant water sources",
-                "Use mosquito repellent",
-                "Wear long sleeves during dusk/dawn"
-            ],
-            "created_at": datetime.now(timezone.utc).isoformat()
-        }
-        
-        await db.predictions.insert_one(prediction)
-        return prediction
+    
+    # Fallback prediction based on data (runs for both timeout and other errors)
+    risk = "high" if avg_humidity > 85 and avg_rainfall > 10 else "moderate" if avg_humidity > 75 else "low"
+    
+    prediction = {
+        "id": str(uuid.uuid4()),
+        "date": datetime.now(timezone.utc).isoformat(),
+        "risk_level": risk,
+        "confidence": 0.65,
+        "predicted_cases": int(total_recent * 0.15) if total_recent > 0 else 25,
+        "factors": [
+            f"Humidity at {avg_humidity:.0f}%",
+            f"Rainfall avg {avg_rainfall:.1f}mm",
+            "Tropical climate conditions"
+        ],
+        "ai_analysis": f"Based on weather patterns showing {avg_humidity:.0f}% humidity and {avg_rainfall:.1f}mm rainfall, dengue transmission risk is {risk}. High humidity and rainfall create favorable breeding conditions for Aedes mosquitoes.",
+        "recommendations": [
+            "Remove stagnant water sources around homes",
+            "Use mosquito repellent regularly",
+            "Wear protective clothing during dusk/dawn",
+            "Install screens on windows and doors"
+        ],
+        "created_at": datetime.now(timezone.utc).isoformat()
+    }
+    
+    await db.predictions.insert_one(prediction)
+    return prediction
 
 # ============= ADMIN ENDPOINTS =============
 
