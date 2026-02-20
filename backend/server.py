@@ -600,7 +600,7 @@ Return JSON only:
             "created_at": datetime.now(timezone.utc).isoformat()
         }
         
-        await db.predictions.insert_one(prediction)
+        await db.predictions.insert_one(prediction.copy())
         return prediction
         
     except asyncio.TimeoutError:
@@ -632,7 +632,7 @@ Return JSON only:
         "created_at": datetime.now(timezone.utc).isoformat()
     }
     
-    await db.predictions.insert_one(prediction)
+    await db.predictions.insert_one(prediction.copy())
     return prediction
 
 # ============= ADMIN ENDPOINTS =============
