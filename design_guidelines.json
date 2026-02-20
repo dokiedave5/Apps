@@ -1,0 +1,149 @@
+{
+  "project_name": "Quezon City Dengue Surveillance System",
+  "design_philosophy": {
+    "theme_name": "Clinical Precision",
+    "core_concept": "Data as a Lifesaving Tool. Clean, authoritative, and urgent.",
+    "emotional_goal": "Trust, Clarity, Vigilance",
+    "mode": "light",
+    "universal_guidelines": [
+      "Avoid 'AI Slop': No generic gradients or center-aligned layouts.",
+      "Use 'Bento Grid Mode B' for high-density information.",
+      "Micro-animations on all interactive elements.",
+      "Data-First: Charts and numbers take precedence over decorative images.",
+      "Accessibility: High contrast for medical data readability."
+    ]
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Manrope",
+      "weights": ["600", "700", "800"],
+      "usage": "Use for all page titles, card headers, and metric values.",
+      "tracking": "tight"
+    },
+    "body": {
+      "font_family": "Inter",
+      "weights": ["400", "500"],
+      "usage": "Standard text, labels, and chart legends.",
+      "tracking": "normal"
+    },
+    "mono": {
+      "font_family": "JetBrains Mono",
+      "usage": "Use for specific data codes or raw values in tooltips."
+    }
+  },
+  "colors": {
+    "palette": {
+      "background": {
+        "default": "#F8FAFC",
+        "paper": "#FFFFFF",
+        "subtle": "#F1F5F9"
+      },
+      "foreground": {
+        "primary": "#0F172A",
+        "secondary": "#475569",
+        "muted": "#94A3B8"
+      },
+      "brand": {
+        "primary": "#0284C7",
+        "secondary": "#38BDF8",
+        "accent": "#0EA5E9"
+      },
+      "semantic": {
+        "danger": "#DC2626",
+        "warning": "#D97706",
+        "success": "#059669",
+        "info": "#3B82F6"
+      }
+    },
+    "usage_rules": [
+      "Never use pure black (#000000). Use Slate-900 (#0F172A).",
+      "Use Danger Red (#DC2626) SPARITY. Only for active outbreaks.",
+      "Dashboards should be 90% monochrome (Slate/White) with color only for data.",
+      "Gradients are forbidden for backgrounds. Use solid colors or subtle noise."
+    ]
+  },
+  "layout_system": {
+    "grid_strategy": "Bento Grid Mode B (High Density)",
+    "spacing": {
+      "container_padding": "p-6 md:p-8",
+      "gap": "gap-4 md:gap-6",
+      "internal_padding": "p-5"
+    },
+    "border_radius": {
+      "card": "rounded-xl",
+      "button": "rounded-lg",
+      "input": "rounded-md"
+    },
+    "structure": [
+      "Sidebar Navigation (Fixed Left)",
+      "Top Header (Global Filters)",
+      "Main Content Area (Scrollable)"
+    ]
+  },
+  "components": {
+    "cards": {
+      "style": "Flat, White Background, 1px Border (Slate-200), Shadow-sm",
+      "hover": "shadow-md transition-all duration-200 border-slate-300"
+    },
+    "buttons": {
+      "primary": "bg-slate-900 text-white hover:bg-slate-800 shadow-sm",
+      "secondary": "bg-white border border-slate-200 text-slate-900 hover:bg-slate-50",
+      "ghost": "hover:bg-slate-100 text-slate-600"
+    },
+    "charts": {
+      "library": "Recharts (Shadcn wrapper)",
+      "palette": ["#0284C7", "#DC2626", "#059669", "#F59E0B"],
+      "style": "Minimal grid lines, customized tooltips (dark bg, white text)"
+    },
+    "maps": {
+      "library": "react-leaflet",
+      "style": "Custom 'Grayscale' tile layer with Red/Orange circle markers for cases."
+    },
+    "weather_widgets": {
+      "style": "Compact cards with icon + metric (Temp, Rainfall, Humidity)."
+    }
+  },
+  "assets": {
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 2px, size 18px or 20px"
+    },
+    "images": [
+      {
+        "url": "https://images.pexels.com/photos/34070194/pexels-photo-34070194.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Quezon Memorial Circle",
+        "usage": "Login Screen Background / Landing Hero"
+      },
+      {
+        "url": "https://images.pexels.com/photos/8442369/pexels-photo-8442369.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Lab Scientist",
+        "usage": "About / Methodology Section"
+      },
+      {
+        "url": "https://images.pexels.com/photos/17679501/pexels-photo-17679501.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Heavy Rain Flood",
+        "usage": "Weather Correlation Page Header"
+      },
+      {
+        "url": "https://images.pexels.com/photos/5452230/pexels-photo-5452230.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Doctors Analyzing Data",
+        "usage": "AI Insights / Forecast Section"
+      }
+    ]
+  },
+  "animations": {
+    "page_transition": "opacity-0 to opacity-100 duration-300 ease-out",
+    "card_entry": "translate-y-4 opacity-0 to translate-y-0 opacity-100 duration-500 stagger-100",
+    "hover_lift": "hover:-translate-y-1 transition-transform duration-200"
+  },
+  "instructions_to_main_agent": [
+    "1. Setup: Ensure Tailwind config includes 'Manrope' and 'Inter' fonts.",
+    "2. Layout: Create a responsive 'DashboardLayout' component with a sidebar.",
+    "3. Charts: Use Recharts for the time-series forecasting. Ensure axes are legible.",
+    "4. Maps: Implement a Leaflet map centered on Quezon City (Lat: 14.6760, Lng: 121.0437).",
+    "5. AI Section: Design a distinct 'AI Insight' panel that looks like a chat or report card, distinct from raw data.",
+    "6. Districts: Hardcode the 6 districts of QC for the breakdown view (District 1-6).",
+    "7. Data: Mock realistic DOH surveillance data if live API is not available.",
+    "8. Testing: Add data-testid to all interactive elements."
+  ]
+}
